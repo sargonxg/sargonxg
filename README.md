@@ -2,13 +2,25 @@
 
 **Multilateral diplomacy · Political analysis · AI for policy**
 
-I’m a former UN Political Affairs Officer on the Syria team. I prepared political analysis and briefings for UN leadership and engaged with diplomats and civil society. I build tools to help diplomats and policy teams compare sources, test assumptions, and trace conclusions back to evidence. [Sciences Po interview](https://www.sciencespo.fr/carrieres/en/news/giulio-catanzariti-political-affairs-officer-syria-team-of-the-un-department-of-political-and-peacebuilding-affairs/)
+I’m a former UN Political Affairs Officer on the Syria desk. I prepared political analysis and briefings for UN leadership and engaged with diplomats and civil society. My work is in diplomacy, the United Nations, and multilateral politics. [Sciences Po interview](https://www.sciencespo.fr/carrieres/en/news/giulio-catanzariti-political-affairs-officer-syria-team-of-the-un-department-of-political-and-peacebuilding-affairs/)
 
-[LinkedIn](https://www.linkedin.com/in/giuliocatanzariti/) · [Published writing](https://concordiadiscors.org/author/giulio/) · [TACITUS](https://tacitus.me/)
+I am currently building [TACITUS](https://tacitus.me/), an AI context layer for conflict data. The tools help diplomats and policy teams compare sources, test assumptions, and trace conclusions back to evidence.
+
+Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/quick-simulation)
+
+[LinkedIn](https://www.linkedin.com/in/giuliocatanzariti/) · [Published writing](https://concordiadiscors.org/author/giulio/) · [TACITUS](https://tacitus.me/) · [Hugging Face](https://huggingface.co/Giuliocc)
 
 ![Four diplomats discuss a map around a lamp-lit table overlooking the New York waterfront](assets/multilateral-diplomacy-scene.webp)
 
-## What I’m building
+## What I’m building at TACITUS
+
+[tacitus.me](https://tacitus.me/) is the hub for this work. The public repositories below are the core of the current build.
+
+### TACITUS Knowledge Pipeline
+
+**Turn source documents into evidence-linked knowledge graphs for policy and conflict analysis.** Build a source graph, assemble evidence for a specific policy question, and generate a review worksheet locally.
+
+[Repository](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open) · [Five offline policy workflows](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/blob/main/docs/POLITICAL_TASK_WORKFLOWS.md)
 
 ### DOXA by TACITUS
 
@@ -16,7 +28,19 @@ I’m a former UN Political Affairs Officer on the Syria team. I prepared politi
 
 **Compare how texts frame the same issue.** DOXA runs locally on documents and speech transcripts. Set criteria for political framing or evidence of prejudice, see where a reading is uncertain, and trace each scorecard finding to an exact passage or timestamp.
 
-[Repository and setup](https://github.com/sargonxg/DOXA-by-TACITUS) · [Worked scorecard](https://github.com/sargonxg/DOXA-by-TACITUS#worked-scorecard) · [Download DOXA](https://github.com/sargonxg/DOXA-by-TACITUS/releases/latest)
+[Repository and setup](https://github.com/sargonxg/DOXA-by-TACITUS) · [Worked scorecard](https://github.com/sargonxg/DOXA-by-TACITUS#worked-scorecard) · [Download DOXA](https://github.com/sargonxg/DOXA-by-TACITUS/releases/latest) · [DOXA Lab demo](https://giuliocc-doxa-lab.static.hf.space/)
+
+### TCGC benchmark
+
+**A benchmark in development for evaluating how AI interprets evidence, actors, and commitments in policy and conflict texts.**
+
+[Repository](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK) · [Project page](https://www.tacitus.me/research/tcgc)
+
+### Middle East political analysis
+
+**Explore historical conflict observations and country data, inspect the sources, and export a cited selection.** Syria is the first curated country collection in this public-source toolkit.
+
+[Repository](https://github.com/sargonxg/Syria-political-analysis) · [Historical atlas guide](https://github.com/sargonxg/Syria-political-analysis/blob/main/docs/historical-atlas.md)
 
 ### Wind Tunnel by TACITUS
 
@@ -34,11 +58,9 @@ I’m a former UN Political Affairs Officer on the Syria team. I prepared politi
 
 [Open the app](https://app.tacitus.me/) · [Try a conversation without signing in](https://app.tacitus.me/try.html)
 
-## Public research tools
+## Other public tools
 
-- **Middle East political analysis.** Explore historical conflict observations and country data, inspect the sources, and export a cited selection. [Repository](https://github.com/sargonxg/Syria-political-analysis) · [Historical atlas guide](https://github.com/sargonxg/Syria-political-analysis/blob/main/docs/historical-atlas.md)
 - **TACITUS Workbench.** Inspect attributed claims and omissions alongside the source passages and reopen a historical research selection. [Repository](https://github.com/sargonxg/tacitus-workbench) · [Syria briefing example](https://github.com/sargonxg/tacitus-workbench/blob/main/apps/workbench/docs/policy-workflow.md)
-- **TACITUS Knowledge Pipeline.** Build a source graph, assemble evidence for a specific policy question, and generate a review worksheet locally. [Repository](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open) · [Five offline policy workflows](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/blob/main/docs/POLITICAL_TASK_WORKFLOWS.md)
 
 [Browse the TACITUS organization](https://github.com/TACITUS-me) · [Public project map](docs/PUBLIC_PROJECT_MAP.md) · [Research and design notes](docs/RESEARCH_AND_DESIGN.md)
 
@@ -72,7 +94,7 @@ I edit and write for **Concordia Discors**, a magazine on polarization, pluralis
 
 I’m developing **Next Diplomacy**, a publication on diplomacy, AI policy, and international cooperation. [Next Diplomacy](https://nextdiplomacy.substack.com/) · [Age of Abundance](https://x.com/AoAbundance)
 
-I’m based in New York and studied at Columbia SIPA, Sciences Po, and LUISS Guido Carli. I’m open to roles in diplomacy, political affairs, and AI governance. [X](https://x.com/CatanzaGi)
+I’m based in New York and studied at Columbia SIPA, Sciences Po, and LUISS Guido Carli. I’m open to roles in diplomacy, UN and multilateral affairs, political analysis, and AI governance. [X](https://x.com/CatanzaGi)
 
 <details>
 <summary>Project status and verification</summary>
