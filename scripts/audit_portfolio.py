@@ -1,85 +1,77 @@
 #!/usr/bin/env python3
-"""Inspect repository metadata and root structure without changing remote state.
+"""Compare the public project catalog with live GitHub metadata. Read-only.
 
-Requires GitHub CLI authentication. Public repositories only unless explicitly opted in.
+Uses the public GitHub REST API (no token needed; set GITHUB_TOKEN to raise the rate limit).
+Exit code 1 means the catalog has drifted from GitHub or a public repository lacks basic hygiene.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
 import json
+import os
+import sys
+import urllib.request
 from pathlib import Path
-import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+OWNERS = {'sargonxg': 'users', 'TACITUS-me': 'orgs'}
 
 
-def gh(*args):
-    result = subprocess.run(["gh", *args], capture_output=True, text=True, check=True)
-    return json.loads(result.stdout)
+def fetch(url):
+    headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'profile-audit'}
+    if os.environ.get('GITHUB_TOKEN'):
+        headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+        return json.load(response)
 
 
-def inspect(repo):
-    name = repo["nameWithOwner"]
-    try:
-        root = gh("api", f"repos/{name}/contents")
-        names = sorted(item["name"] for item in root)
-        error = None
-    except (subprocess.CalledProcessError, TypeError, KeyError):
-        names, error = [], "Root unavailable; verify empty repository or access."
-    return {**repo, "root": names, "inspection_error": error}
+def live_public_repositories():
+    repos = {}
+    for owner, kind in OWNERS.items():
+        page = 1
+        while True:
+            batch = fetch(f'https://api.github.com/{kind}/{owner}/repos?type=public&per_page=100&page={page}')
+            for repo in batch:
+                repos[repo['full_name']] = repo
+            if len(batch) < 100:
+                break
+            page += 1
+    return repos
 
 
-def recommendations(repo):
-    names = repo["root"]
-    actions = []
-    if repo["isArchived"]:
-        actions.append("Preserve as historical; identify a current successor.")
-    elif repo["isFork"]:
-        actions.append("Document upstream attribution, local changes and maintenance policy.")
-    elif repo["inspection_error"]:
-        actions.append(repo["inspection_error"])
-    else:
-        actions.append("Verify one exact-source quickstart and its limitations.")
-    if not repo["inspection_error"] and not any(name.lower().startswith("readme") for name in names):
-        actions.append("Add a project-specific README.")
-    if not repo["licenseInfo"]:
-        actions.append("Inspect rights; GitHub did not detect a license.")
-    if "package.json" in names and not any(name in names for name in ["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "bun.lock", "bun.lockb"]):
-        actions.append("Check reproducible dependency installation; no root JS lockfile detected.")
-    return " ".join(actions)
+def hygiene(repo):
+    problems = []
+    if not repo['description']:
+        problems.append('no description')
+    if not repo['topics']:
+        problems.append('no topics')
+    if not repo['license']:
+        problems.append('no license detected (fine if the README states the terms)')
+    if repo['archived']:
+        problems.append('archived')
+    return problems
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--owner", default="sargonxg")
-    parser.add_argument("--include-private", action="store_true", help="Include private metadata in local output. Do not publish that output.")
-    parser.add_argument("--output", type=Path)
-    parser.add_argument("--json", action="store_true", help="Output evidence as JSON instead of Markdown.")
+    parser.add_argument('--catalog', type=Path, default=ROOT / 'data/public-projects.json')
     args = parser.parse_args()
-    try:
-        repos = gh("repo", "list", args.owner, "--limit", "1000", "--json",
-                   "nameWithOwner,isArchived,isFork,isPrivate,description,licenseInfo,defaultBranchRef,pushedAt")
-        repos = [repo for repo in repos if args.include_private or not repo["isPrivate"]]
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            evidence = sorted(pool.map(inspect, repos), key=lambda repo: repo["nameWithOwner"].casefold())
-    except (subprocess.CalledProcessError, FileNotFoundError, json.JSONDecodeError) as error:
-        parser.error(f"GitHub inspection failed ({type(error).__name__}). Check gh auth status; no remote changes were made.")
-    stamp = datetime.now(timezone.utc).date().isoformat()
-    if args.json:
-        output = json.dumps({"inspected_on": stamp, "include_private": args.include_private, "repositories": evidence}, indent=2)
-    else:
-        lines = [f"# Repository evidence — {stamp}", "", "Metadata and root paths only. No code-quality, deployment or successful-test claim is implied.", "",
-                 "| Repository | State | Root evidence / next check |", "| --- | --- | --- |"]
-        for repo in evidence:
-            name = repo["nameWithOwner"]
-            state = "archived" if repo["isArchived"] else "active"
-            state += " · fork" if repo["isFork"] else ""
-            state += " · private" if repo["isPrivate"] else ""
-            lines.append(f"| [{name}](https://github.com/{name}) | {state} | {recommendations(repo)} |")
-        output = "\n".join(lines)
-    if args.output:
-        args.output.write_text(output + "\n", encoding="utf-8")
-    else:
-        print(output)
+    catalog = {row['repository'] for row in json.loads(args.catalog.read_text(encoding='utf-8'))['projects']}
+    live = live_public_repositories()
+    failed = False
+    for name in sorted(catalog - set(live)):
+        print(f'DRIFT  {name}: in the catalog but not public on GitHub')
+        failed = True
+    for name in sorted(set(live) - catalog):
+        print(f'DRIFT  {name}: public on GitHub but missing from the catalog')
+        failed = True
+    for name, repo in sorted(live.items(), key=lambda item: item[0].casefold()):
+        problems = hygiene(repo)
+        hard = [p for p in problems if not p.startswith('no license')]
+        if hard:
+            failed = True
+        print(f"{'WARN' if problems else 'OK  '}  {name}" + (': ' + '; '.join(problems) if problems else ''))
+    print(f'{len(live)} public repositories checked; {len(catalog)} in the catalog.')
+    return 1 if failed else 0
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

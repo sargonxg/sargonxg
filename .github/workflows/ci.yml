@@ -1,0 +1,29 @@
+name: Verify profile
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Catalog tests
+        run: python -m unittest discover -s scripts -p 'test_*.py'
+      - name: Relative links and images
+        run: python scripts/check_links.py
+      - name: Catalog matches live GitHub metadata
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/audit_portfolio.py
