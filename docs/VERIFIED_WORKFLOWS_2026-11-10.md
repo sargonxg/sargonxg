@@ -1,5 +1,7 @@
 # Verified workflows — 10 November 2026
 
+> Dated record. Repository counts below predate the December 2026 clean-up; see the [public project map](PUBLIC_PROJECT_MAP.md) for the current list.
+
 The account inventory covered 79 repositories across the personal account and TACITUS-me. The public map contains 44 public repositories; private project names and source are excluded. Original projects, upstream forks and archived references remain distinct. No repository visibility, license, archive status or account identity was changed.
 
 ## Run something useful

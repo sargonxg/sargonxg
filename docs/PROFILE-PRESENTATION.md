@@ -12,7 +12,7 @@ Multilateral diplomacy and political analysis. Former UN Political Affairs Offic
 2. [TACITUS Workbench](https://github.com/sargonxg/tacitus-workbench) — local tools and browser readers.
 3. [TACITUS Knowledge Pipeline](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open) — reference implementation.
 
-An archived early pipeline should not lead the active portfolio. Archive history remains available through the project status map. No repository was archived or deleted in this refinement.
+Older prototypes and third-party forks should not lead the active portfolio. Forks that held no TACITUS-specific work were deleted in December 2026; the remaining earlier work is listed under “Earlier work” in the [public project map](PUBLIC_PROJECT_MAP.md).
 
 ## Account controls
 

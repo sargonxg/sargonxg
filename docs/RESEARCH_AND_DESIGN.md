@@ -42,7 +42,7 @@ The PROV family offers a vocabulary for entities, activities and agents involved
 | --- | --- | --- |
 | [Microsoft GraphRAG](https://github.com/microsoft/graphrag) | Original graph-index/community-summary implementation and research | A research comparison, not an undeclared dependency of every TACITUS graph |
 | [EdgeQuake](https://github.com/raphaelmansuy/edgequake) | Rust graph/RAG application stack underlying the Policy Workbench integration lab | Retain Apache-2.0 and the lab's `UPSTREAM.md`; distinguish inherited stack from policy-layer changes |
-| [Graphify](https://github.com/Graphify-Labs/graphify) | Code/document graph navigation | Fork retained for evaluation; inferred edges need source verification |
+| [Graphify](https://github.com/Graphify-Labs/graphify) | Code/document graph navigation | Evaluated upstream; inferred edges need source verification |
 | [LEANN](https://github.com/StarTrail-org/LEANN) | Retrieval research and implementation | Its reported retrieval/storage results belong to upstream until reproduced |
 | [Memvid](https://github.com/memvid/memvid) | Portable memory-storage implementation | Storage candidates need independent persistence and exact-locator checks |
 | [Open Ontologies](https://github.com/fabio-rovai/open-ontologies) | Ontology engine/tooling | Ontology reuse preserves original licenses and does not establish domain applicability |

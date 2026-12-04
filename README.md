@@ -99,8 +99,8 @@ I’m based in New York and studied at Columbia SIPA, Sciences Po, and LUISS Gui
 <details>
 <summary>Project status and verification</summary>
 
-[Current project status](docs/project-status.md) · [Verified workflows](docs/VERIFIED_WORKFLOWS_2026-11-10.md) · [Project roles and verification](docs/PORTFOLIO_REVIEW.md) · [Validation protocol](docs/VALIDATION_PROTOCOL.md)
+[Current project status](docs/project-status.md) · [Verified workflows](docs/VERIFIED_WORKFLOWS_2026-11-10.md) · [Validation protocol](docs/VALIDATION_PROTOCOL.md) · [Profile presentation](docs/PROFILE-PRESENTATION.md)
 
-[Current readiness](docs/FRESH_START.md) · [Repository priorities](docs/REPOSITORY_PRIORITIES.md) · [Growth plan](docs/GROWTH_PLAN.md) · [Engineering review](docs/PORTFOLIO_ENGINEERING_REVIEW_2026-11-07.md) · [Public repository audit](scripts/audit_portfolio.py) · [Profile presentation](docs/PROFILE-PRESENTATION.md)
+This repository checks itself: [CI](.github/workflows/ci.yml) runs the catalog tests, a relative-link check and a [live audit](scripts/audit_portfolio.py) of the public repositories.
 
 </details>

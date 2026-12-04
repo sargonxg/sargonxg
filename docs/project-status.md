@@ -44,10 +44,8 @@ These repositories are retained for provenance, attribution, and portfolio evide
 | --- | --- | --- |
 | [CONCORDIA](https://github.com/sargonxg/H2_CONCORDIA_GHACK_SUBMISSION) | Voice-AI mediation hackathon prototype | Completed prototype |
 | [NEXUS](https://github.com/sargonxg/cc-graph-TACITUS-upgrade) | Neo4j application-generator experiment | Superseded |
-| [Graphify for TACITUS](https://github.com/sargonxg/graphify_4TACITUS) | Evaluation of an upstream code/document graph tool | Completed integration experiment |
-| [Parameter Golf experiment](https://github.com/sargonxg/parameter-golf-Giulio-train) | Small-model training and conflict-domain evaluation exploration | Historical fork; no longer maintained |
 
-Other archived public repositories may preserve earlier integrations, forks, hackathon drafts, storage experiments, or superseded architectural paths. They should not be interpreted as supported components unless this page identifies them as active.
+Forks of third-party projects used for evaluation (graph tools, retrieval, memory storage, ontology tooling) were removed in December 2026 because they carried no TACITUS-specific code. The upstream projects are credited in [research and design notes](RESEARCH_AND_DESIGN.md). Anything not listed as active on this page should not be read as a supported component.
 
 ## Status vocabulary
 
