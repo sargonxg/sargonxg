@@ -117,9 +117,9 @@
       "source_url": "https://github.com/TACITUS-me/DIALECTICA_by_TACITUS_A2",
       "visibility": "public",
       "group": "history",
-      "role": "Earlier prototype",
+      "role": "Earlier prototype (archived)",
       "description": "Earlier Python DIALECTICA prototype. Preserved predecessor; current Rust-first engine development is sargonxg/A3_DIALECTICAbyTACITUS_v3.",
-      "next_useful_action": "Keep its tested ontology useful; separately decide whether a full service stack is justified.",
+      "next_useful_action": "None; superseded by sargonxg/A3_DIALECTICAbyTACITUS_v3.",
       "license": "NOASSERTION",
       "default_branch": "main"
     },

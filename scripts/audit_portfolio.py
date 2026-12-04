@@ -65,7 +65,7 @@ def main():
         failed = True
     for name, repo in sorted(live.items(), key=lambda item: item[0].casefold()):
         problems = hygiene(repo)
-        hard = [p for p in problems if not p.startswith('no license')]
+        hard = [p for p in problems if not p.startswith('no license') and p != 'archived']
         if hard:
             failed = True
         print(f"{'WARN' if problems else 'OK  '}  {name}" + (': ' + '; '.join(problems) if problems else ''))
