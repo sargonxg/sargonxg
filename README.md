@@ -56,7 +56,7 @@ Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/qu
 
 **Carry the evidence and working context into the next task.** In the TACITUS App pilot, teams save source passages, working assumptions, instructions, and examples. You can select the versions a question needs, preview what will go into the conversation, and share that selection for a teammate to reuse. A context receipt records the selection for review.
 
-[Open the app](https://app.tacitus.me/) · [Try a conversation without signing in](https://app.tacitus.me/try.html)
+[Open the app](https://app.tacitus.me/)
 
 ## Other public tools
 
