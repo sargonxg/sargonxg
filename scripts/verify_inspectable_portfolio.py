@@ -54,6 +54,11 @@ EXPECTED = {
         "scripts/demo_validate.sh",
     ],
     "A4_PRAXIS_CLOUD_Work": ["docs/ADVANTAGE.md", "docs/TOUR.md"],
+    "tacitus-political-policy-second-brain": [
+        "docs/ADVANTAGE.md",
+        "docs/TOUR.md",
+        "scripts/demo_capsule.sh",
+    ],
     "Baroque-music-room": ["docs/ADVANTAGE.md", "scripts/smoke.mjs"],
     "Poetry-I-Like": ["docs/ADVANTAGE.md", "scripts/smoke.mjs"],
 }
