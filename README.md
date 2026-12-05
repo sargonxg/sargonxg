@@ -12,6 +12,16 @@ Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/qu
 
 ![Four diplomats discuss a map around a lamp-lit table overlooking the New York waterfront](assets/multilateral-diplomacy-scene.webp)
 
+## Inspectable advantage (for engineering reviewers)
+
+If you are auditing this profile, start with the capability matrix and golden paths:
+
+- [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md) — what each repo proves, in what order, and what it does **not** claim
+- [Public project map](docs/PUBLIC_PROJECT_MAP.md) — full catalog
+- [Project status](docs/project-status.md) — runnable vs experimental vs historical
+
+**TACITUS advantage in one line:** keep exact evidence, bound the context a model/person sees, and make review/omission states explicit — across offline compilers, local inspectors, and research engines that feed [tacitus.me](https://tacitus.me/).
+
 ## What I’m building at TACITUS
 
 [tacitus.me](https://tacitus.me/) is the hub for this work. The public repositories below are the core of the current build.

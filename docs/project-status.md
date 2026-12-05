@@ -1,6 +1,8 @@
 # TACITUS public project map
 
-TACITUS is an independent project building AI data infrastructure for policy and political analysis. This map distinguishes runnable tools, paused workspace access, experimental engines and retained prototypes. Repository names and screenshots do not establish a production service.
+TACITUS is an independent project building AI data infrastructure for policy and political analysis. See also [Inspectable advantage](INSPECTABLE_ADVANTAGE.md) for the reviewer checklist.
+
+This map distinguishes runnable tools, paused workspace access, experimental engines and retained prototypes. Repository names and screenshots do not establish a production service.
 
 _Latest research-tool review: 6 November 2026. Earlier dated verification records below retain their original scope; other experimental-project boundaries follow the 15 October review._
 
