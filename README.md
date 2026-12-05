@@ -120,3 +120,7 @@ This repository checks itself: [CI](.github/workflows/ci.yml) runs the catalog t
 ## License
 
 This profile repository does **not** include a LICENSE file and grants **no** reuse rights beyond GitHub’s terms of service viewing. Individual project repositories declare their own licenses or reserved rights.
+
+## Owner follow-ups
+
+After the portfolio finalize pass: [docs/OWNER_REMINDER_FINALIZE.md](docs/OWNER_REMINDER_FINALIZE.md).
