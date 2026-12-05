@@ -16,7 +16,8 @@ Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/qu
 
 If you are auditing this profile, start with the capability matrix and golden paths:
 
-- [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md) — what each repo proves, in what order, and what it does **not** claim
+- [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md)
+- Portfolio hygiene check: `python3 scripts/verify_inspectable_portfolio.py --repos-root <path-to-clones>` — what each repo proves, in what order, and what it does **not** claim
 - [Public project map](docs/PUBLIC_PROJECT_MAP.md) — full catalog
 - [Project status](docs/project-status.md) — runnable vs experimental vs historical
 

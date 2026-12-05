@@ -62,3 +62,13 @@ Also: Knowledge Pipeline `bash reference-pipeline/scripts/golden_path_syria.sh` 
 - **Historical:** retained for provenance; not a current product commitment.
 
 Repository READMEs and licenses remain authoritative for reuse terms.
+
+## Portfolio hygiene script
+
+From this profile repository:
+
+```sh
+python3 scripts/verify_inspectable_portfolio.py --repos-root /path/to/sibling/clones
+```
+
+It checks that ADVANTAGE/GOLDEN_PATH/demo entrypoints exist across the public product and research surfaces.
