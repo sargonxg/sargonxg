@@ -26,6 +26,17 @@ This page is the portfolio’s “why these repos matter” checklist for TACITU
 | Evaluation surface | TCGC sample validate | Schema/corpus path is reproducible | Published leaderboard superiority |
 | Hosted policy workspace | PRAXIS / App | Status and pause boundaries are explicit | Always-on hosted generation |
 
+## Research-engine demos (<10 minutes)
+
+| Engine | Command | Advantage shown |
+| --- | --- | --- |
+| KAIROS | `bash scripts/demo_mock.sh` | Dated events/commitments/Allen relations retained |
+| AGON | `bash scripts/demo_advantage.sh` | Exact quote spans pass; forged quotes fail |
+| DIALECTICA | `bash scripts/demo_welcome.sh` | Portable capsule with review gates + temporal ledger |
+| TCGC | `bash scripts/demo_validate.sh` | Typed sample items validate before trusting prose |
+
+Also: Knowledge Pipeline `bash reference-pipeline/scripts/golden_path_syria.sh` → Workbench Policy briefing.
+
 ## Cross-repo golden paths
 
 1. **Pipeline → Workbench (recorded)**  
