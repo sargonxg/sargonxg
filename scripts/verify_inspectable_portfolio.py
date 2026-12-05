@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Verify that public TACITUS portfolio repos expose inspectable entry docs/scripts.
-
-This is a portfolio hygiene check for engineering reviewers. It does not clone
-sibling repositories; pass --repos-root to a local checkout mirror (optional).
-Without --repos-root it only validates this profile repo's advantage matrix.
-"""
+"""Verify that public TACITUS portfolio repos expose inspectable entry docs/scripts."""
 
 from __future__ import annotations
 
@@ -22,7 +17,6 @@ REQUIRED_PROFILE = (
     "README.md",
 )
 
-# Relative to a sibling checkout directory named as on disk under --repos-root.
 EXPECTED = {
     "TACITUS-Knowledge-Pipeline-open": [
         "docs/ADVANTAGE.md",
@@ -30,37 +24,81 @@ EXPECTED = {
         "reference-pipeline/scripts/golden_path_syria.sh",
         "docs/TOUR.md",
     ],
-    "tacitus-workbench": ["docs/GOLDEN_PATH.md", "docs/TOUR.md"],
-    "DOXA-by-TACITUS": ["docs/ADVANTAGE.md", "docs/TOUR.md"],
+    "tacitus-workbench": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "docs/TOUR.md",
+    ],
+    "DOXA-by-TACITUS": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "docs/TOUR.md",
+        "scripts/demo_worked_example.sh",
+    ],
     "Syria-political-analysis": [
         "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
         "docs/TOUR.md",
         "scripts/smoke_policy_case.py",
         "scripts/ensure_policy_case.py",
+        "scripts/demo_policy_case.sh",
     ],
-    "AGON": ["docs/ADVANTAGE.md", "scripts/demo_advantage.sh", "scripts/doctor.sh"],
+    "AGON": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "scripts/demo_advantage.sh",
+        "scripts/doctor.sh",
+    ],
     "KAIROS-temporal-vision-TACITUS": [
         "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
         "scripts/demo_mock.sh",
         "scripts/doctor.sh",
     ],
     "A3_DIALECTICAbyTACITUS_v3": [
         "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
         "scripts/demo_welcome.sh",
         "scripts/doctor.sh",
     ],
     "TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK": [
         "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
         "scripts/demo_validate.sh",
     ],
-    "A4_PRAXIS_CLOUD_Work": ["docs/ADVANTAGE.md", "docs/TOUR.md"],
+    "A4_PRAXIS_CLOUD_Work": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "docs/TOUR.md",
+    ],
     "tacitus-political-policy-second-brain": [
         "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
         "docs/TOUR.md",
         "scripts/demo_capsule.sh",
     ],
-    "Baroque-music-room": ["docs/ADVANTAGE.md", "scripts/smoke.mjs"],
-    "Poetry-I-Like": ["docs/ADVANTAGE.md", "scripts/smoke.mjs"],
+    "Baroque-music-room": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "scripts/smoke.mjs",
+        "scripts/preview.sh",
+    ],
+    "Poetry-I-Like": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "scripts/smoke.mjs",
+        "scripts/preview.sh",
+    ],
+    "cc-graph-TACITUS-upgrade": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "scripts/check_docs_links.py",
+    ],
+    "osk": [
+        "docs/ADVANTAGE.md",
+        "docs/GOLDEN_PATH.md",
+        "docs/TOUR.md",
+    ],
 }
 
 

@@ -1,16 +1,26 @@
 # Inspectable advantage · what an engineering team should verify
 
-This page is the portfolio’s “why these repos matter” checklist for TACITUS.me. It maps each public surface to a concrete inspectable advantage: exact evidence, bounded context, reviewability, and honest status.
+This page is the portfolio’s done-definition checklist for TACITUS.me. It maps each public surface to a concrete inspectable advantage: exact evidence, bounded context, reviewability, and honest status.
+
+## Done definition (tiers)
+
+| Tier | Repos | Done when |
+| --- | --- | --- |
+| Ship / inspect | Knowledge Pipeline, Org starter (OSK), Workbench, DOXA, Syria atlas | ADVANTAGE + GOLDEN_PATH, &lt;10 min verify, CI green, honest non-claims |
+| Research usable | DIALECTICA (A3), AGON, KAIROS, TCGC | doctor/demo receipt, GOLDEN_PATH, Dependabot triaged or documented |
+| Status-honest lab | PRAXIS (A4), second-brain | pause/gates explicit, GOLDEN_PATH = supported path only |
+| Showcase | Baroque, Poetry | smoke + preview/Pages path, ADVANTAGE |
+| History | CONCORDIA (H2), cc-graph, archived A2s | archived or unmistakably non-product |
 
 ## Start here (30–90 minutes)
 
-| Order | Open this | Advantage you can verify | Status |
+| Order | Open this | Verify path | Status |
 | --- | --- | --- | --- |
-| 1 | [Knowledge Pipeline](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open) | Offline build produces `brief.md`, `capsule.json`, and a receipt with `model_calls: 0` | Reference, CI-tested |
-| 2 | [Workbench](https://github.com/sargonxg/tacitus-workbench) | Recorded Syria/July-1914 examples keep citations beside source text; imports stay in memory | Local tool |
-| 3 | [DOXA](https://github.com/sargonxg/DOXA-by-TACITUS) | Worked scorecard ties findings to exact passages/timestamps | Runnable release |
-| 4 | [Middle East atlas](https://github.com/sargonxg/Syria-political-analysis) | Policy-case HTML + research selections preserve provider fields and omissions | Runnable research kit |
-| 5 | [TCGC](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK) | Sample items validate with typed conflict-grammar schema | Alpha benchmark |
+| 1 | [Knowledge Pipeline](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open) | [GOLDEN_PATH](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/blob/main/docs/GOLDEN_PATH.md) · `bash reference-pipeline/scripts/golden_path_syria.sh` | Reference, CI-tested |
+| 2 | [Workbench](https://github.com/sargonxg/tacitus-workbench) | [GOLDEN_PATH](https://github.com/sargonxg/tacitus-workbench/blob/main/docs/GOLDEN_PATH.md) · Policy briefing `?mode=workflow` | Local tool |
+| 3 | [DOXA](https://github.com/sargonxg/DOXA-by-TACITUS) | [GOLDEN_PATH](https://github.com/sargonxg/DOXA-by-TACITUS/blob/main/docs/GOLDEN_PATH.md) · worked example | Runnable release |
+| 4 | [Middle East atlas](https://github.com/sargonxg/Syria-political-analysis) | [GOLDEN_PATH](https://github.com/sargonxg/Syria-political-analysis/blob/main/docs/GOLDEN_PATH.md) · policy-case demo | Runnable research kit |
+| 5 | [TCGC](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK) | [GOLDEN_PATH](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/blob/main/docs/GOLDEN_PATH.md) · `demo_validate.sh` | Alpha benchmark |
 
 ## Capability matrix
 
@@ -21,32 +31,27 @@ This page is the portfolio’s “why these repos matter” checklist for TACITU
 | Human review states | KP / DIALECTICA / second-brain docs | Proposals ≠ approvals; review receipts are separate objects | Automated adjudication |
 | Historical observation atlas | Syria kit | UCDP/World Bank fields stay provider-qualified | Causal inference |
 | Framing / prejudice evidence | DOXA | Criteria, uncertainty, and passage links are visible | Legal or HR findings |
-| Temporal structure | KAIROS mock server | Events/relations inspectable without live LLM | Live extraction accuracy |
-| Conflict perception objects | AGON fixtures/tests | Actors/claims/commitments are typed and test-backed | Production analyst replacement |
+| Temporal structure | KAIROS `demo_mock.sh` | Events/relations inspectable without live LLM | Live extraction accuracy |
+| Conflict perception objects | AGON `demo_advantage.sh` | Exact quotes pass; forged quotes fail | Production analyst replacement |
 | Evaluation surface | TCGC sample validate | Schema/corpus path is reproducible | Published leaderboard superiority |
 | Hosted policy workspace | PRAXIS / App | Status and pause boundaries are explicit | Always-on hosted generation |
 
-## Research-engine demos (<10 minutes)
+## Research-engine demos (&lt;10 minutes)
 
-| Engine | Command | Advantage shown |
+| Engine | Command | Docs |
 | --- | --- | --- |
-| KAIROS | `bash scripts/demo_mock.sh` | Dated events/commitments/Allen relations retained |
-| AGON | `bash scripts/demo_advantage.sh` | Exact quote spans pass; forged quotes fail |
-| DIALECTICA | `bash scripts/demo_welcome.sh` | Portable capsule with review gates + temporal ledger |
-| TCGC | `bash scripts/demo_validate.sh` | Typed sample items validate before trusting prose |
+| KAIROS | `bash scripts/demo_mock.sh` | [ADVANTAGE](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/blob/main/docs/ADVANTAGE.md) · [GOLDEN_PATH](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/blob/main/docs/GOLDEN_PATH.md) |
+| AGON | `bash scripts/demo_advantage.sh` | [ADVANTAGE](https://github.com/sargonxg/AGON/blob/main/docs/ADVANTAGE.md) · [GOLDEN_PATH](https://github.com/sargonxg/AGON/blob/main/docs/GOLDEN_PATH.md) |
+| DIALECTICA | `bash scripts/demo_welcome.sh` | [ADVANTAGE](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/blob/main/docs/ADVANTAGE.md) · [GOLDEN_PATH](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/blob/main/docs/GOLDEN_PATH.md) |
+| TCGC | `bash scripts/demo_validate.sh` | [ADVANTAGE](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/blob/main/docs/ADVANTAGE.md) · [GOLDEN_PATH](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/blob/main/docs/GOLDEN_PATH.md) |
 
 Also: Knowledge Pipeline `bash reference-pipeline/scripts/golden_path_syria.sh` → Workbench Policy briefing.
 
 ## Cross-repo golden paths
 
-1. **Pipeline → Workbench (recorded)**  
-   Build or open the Syria negotiation workflow result in KP, then inspect it in Workbench policy mode (`?mode=workflow` / Policy briefing). See [Workbench policy workflow](https://github.com/sargonxg/tacitus-workbench/blob/main/apps/workbench/docs/policy-workflow.md).
-
-2. **Atlas → research selection → Workbench reader**  
-   Export a bounded Syria selection, reopen it in the research-selection reader. No native capsule is implied.
-
-3. **Capsule-only developer path**  
-   Second-brain `scripts/check-capsule-release.py` proves portable capsule tooling without claiming full EdgeQuake MVP.
+1. **Pipeline → Workbench (recorded)** — [KP GOLDEN_PATH](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/blob/main/docs/GOLDEN_PATH.md) then [Workbench GOLDEN_PATH](https://github.com/sargonxg/tacitus-workbench/blob/main/docs/GOLDEN_PATH.md).
+2. **Atlas → research selection → Workbench reader** — [Syria GOLDEN_PATH](https://github.com/sargonxg/Syria-political-analysis/blob/main/docs/GOLDEN_PATH.md).
+3. **Capsule-only developer path** — [second-brain GOLDEN_PATH](https://github.com/sargonxg/tacitus-political-policy-second-brain/blob/main/docs/GOLDEN_PATH.md) (`demo_capsule.sh`).
 
 ## How this supports tacitus.me
 
@@ -61,11 +66,9 @@ Also: Knowledge Pipeline `bash reference-pipeline/scripts/golden_path_syria.sh` 
 - **Experimental:** active research; interfaces may change.
 - **Historical:** retained for provenance; not a current product commitment.
 
-Repository READMEs and licenses remain authoritative for reuse terms.
+Repository READMEs and licenses remain authoritative for reuse terms. This profile repository itself grants **no license** unless a LICENSE file is added later.
 
 ## Portfolio hygiene script
-
-From this profile repository:
 
 ```sh
 python3 scripts/verify_inspectable_portfolio.py --repos-root /path/to/sibling/clones
