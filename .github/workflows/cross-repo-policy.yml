@@ -1,0 +1,102 @@
+name: Cross-repository policy workflow
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/cross-repo-policy.yml'
+      - 'docs/CROSS_REPO_VERIFICATION.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cross-repo-policy.yml'
+      - 'docs/CROSS_REPO_VERIFICATION.md'
+  schedule:
+    - cron: '17 11 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: cross-repo-policy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pipeline-workbench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/TACITUS-Knowledge-Pipeline-open
+          ref: main
+          path: pipeline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/tacitus-workbench
+          ref: main
+          path: workbench
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compile evidence and replay recorded agent steps
+        working-directory: pipeline/reference-pipeline
+        run: bash scripts/golden_path_syria.sh
+      - name: Validate actual cross-repository artifact and record commits
+        run: |
+          mkdir -p verification
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          root = Path("pipeline/reference-pipeline")
+          built = root / "build/syria-agent/step-2/workflow-result.json"
+          recorded = root / "examples/syria-negotiation/agent-step-2/workflow-result.json"
+          reader = Path("workbench/apps/workbench/public/examples/syria-policy-workflow.json")
+          data = built.read_bytes()
+          if data != recorded.read_bytes() or data != reader.read_bytes():
+              raise SystemExit("Cross-repository workflow artifact drift")
+          result = json.loads(data)
+          receipt = json.loads((root / "build/syria/receipt.json").read_text())
+          assert result["format"] == "tacitus-policy-workflow/1"
+          assert receipt["model_calls"] == 0
+          assert result["run"]["model_calls"] == 2
+          assert receipt["context_sha256"] == result["run"]["context_sha256"]
+          assert result["artifact"]["review_state"] == "draft_for_human_review"
+          assert result["artifact"]["checks"]["semantic_entailment"] == "not_automatically_verified"
+          commits = {
+              name: subprocess.check_output(["git", "-C", name, "rev-parse", "HEAD"], text=True).strip()
+              for name in ("pipeline", "workbench")
+          }
+          proof = {
+              "commits": commits,
+              "workflow_sha256": hashlib.sha256(data).hexdigest(),
+              "workflow_bytes": len(data),
+              "context_sha256": receipt["context_sha256"],
+              "artifact_byte_identical": True,
+              "live_model_calls": 0,
+              "recorded_model_steps": 2,
+              "human_review_pending": True,
+          }
+          Path("verification/contract.json").write_text(json.dumps(proof, indent=2) + "\n")
+          print(json.dumps(proof, indent=2))
+          # Use the freshly produced artifact as the actual reader input.
+          reader.write_bytes(data)
+          PY
+      - name: Run reader contract and adversarial import checks
+        working-directory: workbench/apps/workbench
+        run: node --test tests/policy-workflow.test.mjs
+      - name: Build and type-check the consumer
+        working-directory: workbench/apps/workbench
+        run: |
+          npm ci --ignore-scripts --registry=https://registry.npmjs.org
+          npm run typecheck
+          npm run build:showcase
+          npm run build:policy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-repo-policy-receipt
+          path: verification/
+          if-no-files-found: warn
+          retention-days: 14
