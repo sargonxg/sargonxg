@@ -6,6 +6,23 @@ This map distinguishes runnable tools, paused workspace access, experimental eng
 
 _Latest research-tool review: 6 November 2026. Earlier dated verification records below retain their original scope; other experimental-project boundaries follow the 15 October review._
 
+## Engineering verification · 9 December 2026
+
+These are commit-specific automated test results, not blanket production or security certifications. Historical results below retain their original scope.
+
+| Component | Latest verified scope |
+| --- | --- |
+| KAIROS | [Main native checks](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/runs/48340468415) pass; [dependency remediation](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/pull/11) remains under verification. |
+| Syria research kit | [Main full toolkit CI](https://github.com/sargonxg/Syria-political-analysis/actions/runs/48348852032) passes after packaging modernization. |
+| Workbench | [Main interface CI](https://github.com/sargonxg/tacitus-workbench/actions/runs/48341346996) passes; five native/prepared acceptance tests remain skipped in the default suite. |
+| TCGC | [Main benchmark CI](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/actions/runs/48346255968) passes on Python 3.11/3.12, with the existing coverage gate; no external corpus rebuild or new independent semantic evaluation is established. |
+| Knowledge Pipeline | [Main policy reference CI](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/runs/48349304230) passes, including fail-closed recorded replay. |
+| Cross-repository handoffs | [Policy workflow](https://github.com/sargonxg/sargonxg/actions/runs/48347152084) and [historical research selections](https://github.com/sargonxg/sargonxg/actions/runs/48347151798) pass on main. See [verification contracts](CROSS_REPO_VERIFICATION.md). |
+| AGON | [Repair PR](https://github.com/sargonxg/AGON/pull/14): patched branch passes vulnerability audit, functional CI and bench compilation; maintenance-policy gate remains blocked by chrono. Not yet merged. |
+| DIALECTICA | Native workspace verification previously passed; [additional dependency findings](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/issues/10) remain open, including pinned native graph and cryptographic dependencies. |
+
+The [engineering acceptance tracker](https://github.com/sargonxg/sargonxg/issues/12) records unresolved gates. Recorded workflows use no live model calls and do not establish analytical accuracy, hosted availability, or production readiness.
+
 ## Three independent projects
 
 | Project | Focus |
