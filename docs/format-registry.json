@@ -1,0 +1,125 @@
+{
+  "registry_version": 1,
+  "scope": "Observed public fixture identities, not a canonical conversion standard or payload validity certificate.",
+  "entries": [
+    {
+      "id": "tacitus-reference-context/1",
+      "producer": "TACITUS-Knowledge-Pipeline-open",
+      "reader": "Reference pipeline; nested in supported policy workflow",
+      "fixture": "reference-pipeline/examples/syria-negotiation/agent-step-2/workflow-result.json",
+      "selector": [
+        "capsule",
+        "format"
+      ],
+      "marker": "tacitus-reference-context/1",
+      "offset": "Unicode code points",
+      "status": "recorded-wrapper verified",
+      "conversion": "none"
+    },
+    {
+      "id": "tacitus-reference-graph/1",
+      "producer": "TACITUS-Knowledge-Pipeline-open",
+      "reader": "Reference pipeline; nested policy workflow reader",
+      "fixture": "reference-pipeline/examples/syria-negotiation/agent-step-2/workflow-result.json",
+      "selector": [
+        "graph",
+        "format"
+      ],
+      "marker": "tacitus-reference-graph/1",
+      "offset": "graph references, not quotation offsets",
+      "status": "recorded-wrapper verified",
+      "conversion": "none"
+    },
+    {
+      "id": "tacitus-policy-workflow/1",
+      "producer": "TACITUS-Knowledge-Pipeline-open",
+      "reader": "tacitus-workbench policy workflow reader",
+      "fixture": "reference-pipeline/examples/syria-negotiation/agent-step-2/workflow-result.json",
+      "selector": [
+        "format"
+      ],
+      "marker": "tacitus-policy-workflow/1",
+      "offset": "Unicode code points and exact UTF-8 artifact bytes",
+      "status": "cross-repository verified",
+      "conversion": "none"
+    },
+    {
+      "id": "policy-research-selection/1",
+      "producer": "Syria-political-analysis",
+      "reader": "tacitus-workbench research selection reader",
+      "fixture": "examples/historical-research/syria-events.json",
+      "selector": [
+        "format"
+      ],
+      "marker": "policy-research-selection/1",
+      "offset": "provider record IDs and locators",
+      "status": "cross-repository verified",
+      "conversion": "none"
+    },
+    {
+      "id": "tacitus-uploaded-knowledge-context/1",
+      "producer": "tacitus-workbench",
+      "reader": "Workbench native Context reader; pinned native helper origin",
+      "fixture": "apps/workbench/public/examples/peace.context.json",
+      "selector": [
+        "format"
+      ],
+      "marker": "tacitus-uploaded-knowledge-context/1",
+      "offset": "half-open UTF-8 byte spans in native source",
+      "status": "native acceptance verified",
+      "conversion": "none"
+    },
+    {
+      "id": "urn:tacitus:capsule:v2",
+      "producer": "tacitus-political-policy-second-brain",
+      "reader": "Pinned native v2 core; schema document only for registry",
+      "fixture": "schemas/tacitus/capsule-v2.schema.json",
+      "selector": [
+        "$id"
+      ],
+      "marker": "urn:tacitus:capsule:v2",
+      "offset": "native source UTF-8 byte spans",
+      "status": "schema identity verified separately from ZIP payload",
+      "conversion": "none"
+    },
+    {
+      "id": "dialectica:spec-3.0",
+      "producer": "A3_DIALECTICAbyTACITUS_v3",
+      "reader": "DIALECTICA native CLI and own manifest gates",
+      "fixture": "fixtures/canonical-capsules/conflict-situation-capsule/manifest.json",
+      "selector": [
+        "spec_version"
+      ],
+      "marker": "3.0",
+      "offset": "DIALECTICA-specific evidence and source-span contract",
+      "status": "native fixture, not Workbench import",
+      "conversion": "none"
+    },
+    {
+      "id": "dialectica:legacy-schema-0.1.0",
+      "producer": "A3_DIALECTICAbyTACITUS_v3",
+      "reader": "DIALECTICA golden policy compiler fixture",
+      "fixture": "fixtures/golden-policy-capsule/expected-bundle/manifest.json",
+      "selector": [
+        "schema_version"
+      ],
+      "marker": "0.1.0",
+      "offset": "legacy bundle contract",
+      "status": "separate legacy marker, no equivalence to spec 3.0",
+      "conversion": "none"
+    },
+    {
+      "id": "doxa-scorecard-1.0",
+      "producer": "DOXA-by-TACITUS",
+      "reader": "DOXA scorecard export and verification",
+      "fixture": "frontend/public/studies/scorecard/scorecard.json",
+      "selector": [
+        "version"
+      ],
+      "marker": "doxa-scorecard-1.0",
+      "offset": "source-linked scorecard evidence; not native capsule offsets",
+      "status": "published wheel verification",
+      "conversion": "none"
+    }
+  ]
+}
