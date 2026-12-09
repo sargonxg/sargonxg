@@ -1,0 +1,101 @@
+name: Cross-repository historical research handoff
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/cross-repo-research.yml'
+      - 'docs/CROSS_REPO_VERIFICATION.md'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cross-repo-research.yml'
+      - 'docs/CROSS_REPO_VERIFICATION.md'
+  schedule:
+    - cron: '23 11 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: cross-repo-research-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  atlas-workbench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/Syria-political-analysis
+          ref: main
+          path: atlas
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/tacitus-workbench
+          ref: main
+          path: workbench
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Generate and validate two bounded historical selections
+        working-directory: atlas
+        run: |
+          python -m pip install -e .
+          mkdir -p output
+          policy-analysis --country SY research-query --from-year 2024 --to-year 2025 --violence-type 1 --geography-precision 1 --limit 12 --question "What do these provider records establish?" --output output/syria-events.json
+          policy-analysis validate-selection output/syria-events.json
+          policy-analysis --country SY research-query --indicator NY.GDP.MKTP.KD --from-year 2011 --to-year 2025 --limit 12 --question "Where does the published GDP series stop?" --output output/syria-gdp.json
+          policy-analysis validate-selection output/syria-gdp.json
+      - name: Import fresh exports, preserve bytes and reject tampering
+        working-directory: workbench/apps/workbench
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { createHash } from "node:crypto";
+          import { execFileSync } from "node:child_process";
+          import { mkdir, readFile, writeFile } from "node:fs/promises";
+          import { join } from "node:path";
+          import { inspectResearchSelection, researchSelectionBlob } from "./src/researchSelection.ts";
+          const root = process.env.GITHUB_WORKSPACE;
+          const receipt = { commits: {}, selections: [] };
+          for (const name of ["atlas", "workbench"]) {
+            receipt.commits[name] = execFileSync("git", ["-C", join(root, name), "rev-parse", "HEAD"], {encoding:"utf8"}).trim();
+          }
+          for (const [file, kind] of [["syria-events.json", "conflict_event"], ["syria-gdp.json", "country_indicator"]]) {
+            const raw = await readFile(join(root, "atlas", "output", file));
+            const imported = inspectResearchSelection(raw, file);
+            const value = imported.value;
+            assert.equal(value.format, "policy-research-selection/1");
+            assert.ok(value.records.length > 0 && value.records.length <= 12);
+            assert.equal(value.counts.exported, value.records.length);
+            assert.ok(value.records.every(record => record.kind === kind));
+            assert.deepEqual(Buffer.from(await researchSelectionBlob(imported).arrayBuffer()), raw);
+            const changed = JSON.parse(raw.toString("utf8"));
+            changed.records[0].dataset_id = "missing-cross-repo-dataset";
+            assert.throws(() => inspectResearchSelection(Buffer.from(JSON.stringify(changed)), file));
+            const badCount = JSON.parse(raw.toString("utf8"));
+            badCount.counts.exported++;
+            assert.throws(() => inspectResearchSelection(Buffer.from(JSON.stringify(badCount)), file));
+            receipt.selections.push({
+              file, kind, sha256: createHash("sha256").update(raw).digest("hex"),
+              bytes: raw.length, counts: value.counts,
+              exact_export: true, dangling_reference_rejected: true, incorrect_count_rejected: true
+            });
+          }
+          await mkdir(join(root, "verification"), {recursive:true});
+          await writeFile(join(root, "verification", "research-handoff.json"), JSON.stringify(receipt, null, 2) + "\n");
+          console.log(JSON.stringify(receipt, null, 2));
+          JS
+      - name: Run existing reader contract suite
+        working-directory: workbench/apps/workbench
+        run: node --test tests/research-selection.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cross-repo-research-receipt
+          path: verification/
+          if-no-files-found: warn
+          retention-days: 14
