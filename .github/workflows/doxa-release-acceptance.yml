@@ -1,0 +1,65 @@
+name: Published DOXA release acceptance
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/doxa-release-acceptance.yml']
+  push:
+    branches: [main]
+    paths: ['.github/workflows/doxa-release-acceptance.yml']
+  schedule:
+    - cron: '31 10 * * 4'
+permissions:
+  contents: read
+concurrency:
+  group: doxa-release-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  published-wheel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DOXA_VERSION: '0.9.2'
+      WHEEL_SHA256: '56c2f815ff69643277530dc92192951abaa509a0cc85a5be39ba3ca3ec3fd1f3'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/DOXA-by-TACITUS
+          ref: 95fcb77a60aac0d159e9a4296a6a1bd5deb1d291
+          persist-credentials: false
+          path: release-check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify the actual published wheel
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/doxa-release" verification
+          wheel="doxa_by_tacitus-${DOXA_VERSION}-py3-none-any.whl"
+          curl --fail --location --retry 3 --max-time 120 \
+            "https://github.com/sargonxg/DOXA-by-TACITUS/releases/download/v${DOXA_VERSION}/$wheel" \
+            --output "$RUNNER_TEMP/doxa-release/$wheel"
+          printf '%s  %s\n' "$WHEEL_SHA256" "$RUNNER_TEMP/doxa-release/$wheel" | sha256sum -c -
+      - name: Install published wheel into a fresh virtual environment
+        run: |
+          python -m venv "$RUNNER_TEMP/doxa-venv"
+          "$RUNNER_TEMP/doxa-venv/bin/python" -m pip install "$RUNNER_TEMP/doxa-release/"*.whl
+          "$RUNNER_TEMP/doxa-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/doxa-venv/bin/python" -m pip freeze > verification/installed-dependencies.txt
+      - name: Run installed CLI doctor outside checkout
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/doxa-release"
+          "$RUNNER_TEMP/doxa-venv/bin/doxa" doctor --json --data-dir "$RUNNER_TEMP/doxa-doctor-data" | tee "$GITHUB_WORKSPACE/verification/doctor.json"
+          "$RUNNER_TEMP/doxa-venv/bin/python" -m json.tool "$GITHUB_WORKSPACE/verification/doctor.json" >/dev/null
+      - name: Run published wheel HTTP and evidence-export contracts
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/doxa-venv/bin/python" release-check/scripts/check_wheel.py "$RUNNER_TEMP/doxa-release/"*.whl
+          printf 'version=%s\nwheel_sha256=%s\nrelease_source=%s\n' "$DOXA_VERSION" "$WHEEL_SHA256" "$(git -C release-check rev-parse HEAD)" > verification/release-receipt.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-doxa-release-receipt
+          path: verification/
+          if-no-files-found: warn
+          retention-days: 14
