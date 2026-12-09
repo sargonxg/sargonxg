@@ -8,9 +8,25 @@ I am currently building [TACITUS](https://tacitus.me/), an AI context layer for 
 
 Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/quick-simulation)
 
-[LinkedIn](https://www.linkedin.com/in/giuliocatanzariti/) · [Published writing](https://concordiadiscors.org/author/giulio/) · [TACITUS](https://tacitus.me/) · [Hugging Face](https://huggingface.co/Giuliocc)
+[LinkedIn](https://www.linkedin.com/in/giuliocatanzariti/) · [Published writing](https://concordiadiscors.org/author/giulio/) · [TACITUS](https://tacitus.me/) · [🤗 Hugging Face — personal](https://huggingface.co/Giuliocc) · [🤗 Hugging Face — TACITUS](https://huggingface.co/tacitusme)
 
 ![Four diplomats discuss a map around a lamp-lit table overlooking the New York waterfront](assets/multilateral-diplomacy-scene.webp)
+
+## AI research on Hugging Face
+
+[**🤗 Explore models, datasets and demos**](https://huggingface.co/Giuliocc) · [**TACITUS research organization**](https://huggingface.co/tacitusme)
+
+GitHub hosts our software and reproducible workflows; Hugging Face hosts the research artifacts behind them: compact language models, evaluation datasets, experimental results and interactive demonstrations. Our focus is evidence-grounded AI for diplomacy, political analysis and conflict research — preserving the distinction between what a source says, what a model infers, and what a human reviewer can substantiate.
+
+As of December 2026, the personal Hugging Face portfolio contains **10 public model repositories, 19 public datasets and 5 public Spaces**. The TACITUS organization provides a separate research entry point.
+
+| Research area | Selected models and datasets | Interactive demo |
+| --- | --- | --- |
+| **TACITUS — evidence and conflict structure** | [Evidence classifier](https://huggingface.co/Giuliocc/tacitus-evidence-base), [actor extraction](https://huggingface.co/Giuliocc/tacitus-actors-base), [event extraction](https://huggingface.co/Giuliocc/tacitus-events-base), [Evidence Suite](https://huggingface.co/datasets/Giuliocc/tacitus-evidence-suite) | [Source Lab](https://huggingface.co/spaces/Giuliocc/tacitus-source-lab) · [TACITUS Share](https://huggingface.co/spaces/Giuliocc/TACITUS_Share) |
+| **DOXA — political discourse and framing** | [Evidence verifier](https://huggingface.co/Giuliocc/doxa-evidence-verifier), [wording encoder](https://huggingface.co/Giuliocc/doxa-wording-encoder), [wording benchmark](https://huggingface.co/datasets/Giuliocc/doxa-wording-benchmark), [matched coverage](https://huggingface.co/datasets/Giuliocc/doxa-matched-coverage) | [DOXA Lab](https://huggingface.co/spaces/Giuliocc/doxa-lab) · [Scorecard](https://huggingface.co/spaces/Giuliocc/doxa-scorecard) |
+| **Wind Tunnel — synthetic audience research** | [Response encoder](https://huggingface.co/Giuliocc/windtunnel-response-encoder), [cross-wave response model](https://huggingface.co/Giuliocc/windtunnel-response-cross-wave), [CES cross-wave benchmark](https://huggingface.co/datasets/Giuliocc/windtunnel-ces-cross-wave), [CiviSphere population data](https://huggingface.co/datasets/Giuliocc/civisphere-population) | [Polling Lab](https://huggingface.co/spaces/Giuliocc/windtunnel-lab) |
+
+**Research principle:** Models are instruments for analysis, not arbiters of political truth. We publish [experiment receipts](https://huggingface.co/datasets/Giuliocc/tacitus-experiment-runs), document provenance and evaluation limits, and distinguish provisional or synthetic annotations from human-reviewed evidence. These are research and development artifacts, not independently validated production systems; synthetic polling is not a substitute for representative surveys. Consult each model or dataset card for licensing, intended use and limitations.
 
 ## Inspectable advantage (for engineering reviewers)
 
