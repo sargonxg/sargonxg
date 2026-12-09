@@ -1,6 +1,6 @@
 {
-  "reviewed_on": "2026-12-04",
-  "scope": "18 public repositories under sargonxg and TACITUS-me, checked against the GitHub API on the review date. Private repositories are excluded.",
+  "reviewed_on": "2026-12-09",
+  "scope": "19 public repositories under sargonxg and TACITUS-me; catalog membership reconciled with the GitHub profile audit on the review date. Private repositories excluded.",
   "projects": [
     {
       "repository": "sargonxg/TACITUS-Knowledge-Pipeline-open",
@@ -99,6 +99,17 @@
       "description": "EdgeQuake-based policy context integration lab. Bounded capsule-only developer workflow; complete application/runtime integration remains unfinished.",
       "next_useful_action": "Pin/build the bounded capsule developer workflow separately from the inherited web/database stack.",
       "license": "Apache-2.0",
+      "default_branch": "main"
+    },
+    {
+      "repository": "sargonxg/worldmonitor_TACITUS",
+      "source_url": "https://github.com/sargonxg/worldmonitor_TACITUS",
+      "visibility": "public",
+      "group": "research",
+      "role": "Integration lab",
+      "description": "TACITUS adaptation of upstream World Monitor (koala73/worldmonitor), a global intelligence dashboard and API. Upstream functionality is not independently verified for this checkout; TACITUS-specific integration is under development.",
+      "next_useful_action": "Preserve AGPL-3.0 and upstream attribution, distinguish upstream services from TACITUS, establish clean build and tests, and add repository topics.",
+      "license": "AGPL-3.0",
       "default_branch": "main"
     },
     {
