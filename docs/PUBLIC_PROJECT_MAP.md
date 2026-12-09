@@ -1,6 +1,6 @@
 # Public project map
 
-Reviewed 2026-12-04. 18 public repositories across [sargonxg](https://github.com/sargonxg) and [TACITUS-me](https://github.com/TACITUS-me). Private repositories are excluded.
+Reviewed 2026-12-09. 19 public repositories across [sargonxg](https://github.com/sargonxg) and [TACITUS-me](https://github.com/TACITUS-me). Private repositories are excluded.
 
 New here? Start with the [Knowledge Pipeline](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open), [DOXA](https://github.com/sargonxg/DOXA-by-TACITUS), [Workbench](https://github.com/sargonxg/tacitus-workbench) or the [Middle East research toolkit](https://github.com/sargonxg/Syria-political-analysis). Hosted products such as the [TACITUS App](https://app.tacitus.me/) are separate from these repositories.
 
@@ -24,6 +24,7 @@ Current source, research prototypes and hosted acceptance are separate claims. O
 | [sargonxg/AGON](https://github.com/sargonxg/AGON) | Experimental Rust conflict/evidence engine. Native/database/security/container checks pass locally; original code is Apache-2.0 with preserved third-party notices. Model quality and hosted acceptance remain separate. | Research engine | Apache-2.0 | Maintain exact PostgreSQL migration/checksum compatibility and evaluate a permissioned paired text task before App integration. |
 | [sargonxg/KAIROS-temporal-vision-TACITUS](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS) | Experimental Rust temporal analysis. Local default now binds loopback, container binding is explicit. Tests and mock server checked; live model extraction remains separate. | Research prototype | NOASSERTION | Add a pinned Rust build and dated-source fixture covering interval ambiguity. |
 | [sargonxg/tacitus-political-policy-second-brain](https://github.com/sargonxg/tacitus-political-policy-second-brain) | EdgeQuake-based policy context integration lab. Bounded capsule-only developer workflow; complete application/runtime integration remains unfinished. | Integration lab | Apache-2.0 | Pin/build the bounded capsule developer workflow separately from the inherited web/database stack. |
+| [sargonxg/worldmonitor_TACITUS](https://github.com/sargonxg/worldmonitor_TACITUS) | TACITUS adaptation of upstream World Monitor (koala73/worldmonitor), a global intelligence dashboard and API. Upstream functionality is not independently verified for this checkout; TACITUS-specific integration is under development. | Integration lab | AGPL-3.0 | Preserve AGPL-3.0 and upstream attribution, distinguish upstream services from TACITUS, establish clean build and tests, and add repository topics. |
 
 ## Earlier work and completed prototypes
 
