@@ -1,0 +1,85 @@
+name: Public format registry verification
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['docs/format-registry.json', 'scripts/*format-registry.py', '.github/workflows/format-registry.yml']
+  push:
+    branches: [main]
+    paths: ['docs/format-registry.json', 'scripts/*format-registry.py', '.github/workflows/format-registry.yml']
+  schedule:
+    - cron: '37 11 * * 5'
+permissions:
+  contents: read
+jobs:
+  identities:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/TACITUS-Knowledge-Pipeline-open
+          ref: main
+          path: checkouts/TACITUS-Knowledge-Pipeline-open
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            reference-pipeline/examples/syria-negotiation/agent-step-2/workflow-result.json
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/Syria-political-analysis
+          ref: main
+          path: checkouts/Syria-political-analysis
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            examples/historical-research/syria-events.json
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/tacitus-workbench
+          ref: main
+          path: checkouts/tacitus-workbench
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            apps/workbench/public/examples/peace.context.json
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/tacitus-political-policy-second-brain
+          ref: main
+          path: checkouts/tacitus-political-policy-second-brain
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            schemas/tacitus/capsule-v2.schema.json
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/A3_DIALECTICAbyTACITUS_v3
+          ref: main
+          path: checkouts/A3_DIALECTICAbyTACITUS_v3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            fixtures/canonical-capsules/conflict-situation-capsule/manifest.json
+            fixtures/golden-policy-capsule/expected-bundle/manifest.json
+      - uses: actions/checkout@v4
+        with:
+          repository: sargonxg/DOXA-by-TACITUS
+          ref: main
+          path: checkouts/DOXA-by-TACITUS
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            frontend/public/studies/scorecard/scorecard.json
+      - run: python scripts/test-format-registry.py
+      - run: python scripts/verify-format-registry.py --checkouts checkouts --receipt verification/format-registry.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: format-registry-receipt
+          path: verification/format-registry.json
+          retention-days: 14
