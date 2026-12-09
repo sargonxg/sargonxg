@@ -44,6 +44,7 @@ jobs:
         working-directory: atlas
         run: |
           python -m pip install -e .
+          policy-analysis build-observations --output dist/observations
           mkdir -p output
           policy-analysis --country SY research-query --from-year 2024 --to-year 2025 --violence-type 1 --geography-precision 1 --limit 12 --question "What do these provider records establish?" --output output/syria-events.json
           policy-analysis validate-selection output/syria-events.json
