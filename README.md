@@ -32,7 +32,6 @@ As of December 2026, the personal Hugging Face portfolio contains **10 public mo
 
 If you are auditing this profile, start with the capability matrix and golden paths:
 
-- [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md)
 - [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md) — what each repo proves, in what order, and what it does **not** claim
 - Portfolio hygiene check: `python3 scripts/verify_inspectable_portfolio.py --repos-root <path-to-clones>`
 - [Public project map](docs/PUBLIC_PROJECT_MAP.md) — full catalog
