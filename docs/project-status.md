@@ -12,14 +12,15 @@ These are commit-specific automated test results, not blanket production or secu
 
 | Component | Latest verified scope |
 | --- | --- |
-| KAIROS | [Main native checks](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/runs/48340468415) pass; [dependency remediation](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/pull/11) remains under verification. |
+| KAIROS | [Main native checks](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/runs/48358397281) and [dependency vulnerability audit](https://github.com/sargonxg/KAIROS-temporal-vision-TACITUS/actions/runs/48358397213) pass at `d10ee7fc`. |
 | Syria research kit | [Main full toolkit CI](https://github.com/sargonxg/Syria-political-analysis/actions/runs/48348852032) passes after packaging modernization. |
-| Workbench | [Main interface CI](https://github.com/sargonxg/tacitus-workbench/actions/runs/48341346996) passes; five native/prepared acceptance tests remain skipped in the default suite. |
-| TCGC | [Main benchmark CI](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/actions/runs/48346255968) passes on Python 3.11/3.12, with the existing coverage gate; no external corpus rebuild or new independent semantic evaluation is established. |
+| Workbench | [Main interface CI](https://github.com/sargonxg/tacitus-workbench/actions/runs/48356396062) and [native and collection acceptance](https://github.com/sargonxg/tacitus-workbench/actions/runs/48356396288) pass at `3fc1311b`. |
+| TCGC | [Main benchmark CI](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/actions/runs/48392510705) and [docs](https://github.com/sargonxg/TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK/actions/runs/48392510498) pass at `bd8b6465`; no external corpus rebuild or new independent semantic evaluation is established. |
 | Knowledge Pipeline | [Main policy reference CI](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/actions/runs/48349304230) passes, including fail-closed recorded replay. |
 | Cross-repository handoffs | [Policy workflow](https://github.com/sargonxg/sargonxg/actions/runs/48347152084) and [historical research selections](https://github.com/sargonxg/sargonxg/actions/runs/48347151798) pass on main. See [verification contracts](CROSS_REPO_VERIFICATION.md). |
-| AGON | [Repair PR](https://github.com/sargonxg/AGON/pull/14): patched branch passes vulnerability audit, functional CI and bench compilation; maintenance-policy gate remains blocked by chrono. Not yet merged. |
-| DIALECTICA | Native workspace verification previously passed; [additional dependency findings](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/issues/10) remain open, including pinned native graph and cryptographic dependencies. |
+| AGON | [Repair PR #14](https://github.com/sargonxg/AGON/pull/14) merged at `e9a5340` after branch functional CI, bench and vulnerability audit passed. Maintenance-policy gate remains blocked by chrono; [fresh main CI](https://github.com/sargonxg/AGON/actions/runs/48397587458) and [audit](https://github.com/sargonxg/AGON/actions/runs/48397587608) triggered, results not yet certified. |
+| DIALECTICA | [Main workspace checks](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/actions/runs/48355696740) pass at `8a9d92d4`, including Rust tests, CLI capsule build/export and native Ladybug query; [additional dependency findings](https://github.com/sargonxg/A3_DIALECTICAbyTACITUS_v3/issues/10) remain open. |
+| Policy integration lab | [Source acceptance PR #30](https://github.com/sargonxg/tacitus-political-policy-second-brain/pull/30): [API and Compose checks passed](https://github.com/sargonxg/tacitus-political-policy-second-brain/actions/runs/48391947607); frontend tests/build passed but lint and security audit failed. Not merged; no live full-stack acceptance. |
 
 The [engineering acceptance tracker](https://github.com/sargonxg/sargonxg/issues/12) records unresolved gates. Recorded workflows use no live model calls and do not establish analytical accuracy, hosted availability, or production readiness.
 
