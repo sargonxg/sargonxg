@@ -4,7 +4,9 @@
 
 I’m a former UN Political Affairs Officer on the Syria desk. I prepared political analysis and briefings for UN leadership and engaged with diplomats and civil society. My work is in diplomacy, the United Nations, and multilateral politics. [Sciences Po interview](https://www.sciencespo.fr/carrieres/en/news/giulio-catanzariti-political-affairs-officer-syria-team-of-the-un-department-of-political-and-peacebuilding-affairs/)
 
-I am currently building [TACITUS](https://tacitus.me/), an AI context layer for conflict data. The tools help diplomats and policy teams compare sources, test assumptions, and trace conclusions back to evidence.
+I am currently building [TACITUS](https://tacitus.me/), AI infrastructure for policy, diplomacy and evidence-intensive knowledge work. The tools help teams preserve institutional context, compare sources, test assumptions, and trace conclusions back to evidence.
+
+[**TACITUS GitHub organization**](https://github.com/TACITUS-me) · [System architecture](https://github.com/TACITUS-me/.github/blob/main/docs/SYSTEM.md) · [Complete software and Hugging Face research directory](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md)
 
 Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/quick-simulation)
 
