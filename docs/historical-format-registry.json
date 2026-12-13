@@ -1,0 +1,33 @@
+{
+  "registry_version": 1,
+  "scope": "Historical DIALECTICA format identities. Kept for readers of earlier exports and excluded from the active checkout job.",
+  "source_commit": "8a9d92d446c16b7477fc358bf84d331d62ccc033",
+  "entries": [
+    {
+      "id": "dialectica:spec-3.0",
+      "producer": "A3_DIALECTICAbyTACITUS_v3",
+      "reader": "DIALECTICA native CLI and own manifest gates",
+      "fixture": "fixtures/canonical-capsules/conflict-situation-capsule/manifest.json",
+      "selector": [
+        "spec_version"
+      ],
+      "marker": "3.0",
+      "offset": "DIALECTICA-specific evidence and source-span contract",
+      "status": "native fixture, not Workbench import",
+      "conversion": "none"
+    },
+    {
+      "id": "dialectica:legacy-schema-0.1.0",
+      "producer": "A3_DIALECTICAbyTACITUS_v3",
+      "reader": "DIALECTICA golden policy compiler fixture",
+      "fixture": "fixtures/golden-policy-capsule/expected-bundle/manifest.json",
+      "selector": [
+        "schema_version"
+      ],
+      "marker": "0.1.0",
+      "offset": "legacy bundle contract",
+      "status": "separate legacy marker, no equivalence to spec 3.0",
+      "conversion": "none"
+    }
+  ]
+}

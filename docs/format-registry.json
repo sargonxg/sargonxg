@@ -71,41 +71,15 @@
     },
     {
       "id": "urn:tacitus:capsule:v2",
-      "producer": "tacitus-political-policy-second-brain",
-      "reader": "Pinned native v2 core; schema document only for registry",
-      "fixture": "schemas/tacitus/capsule-v2.schema.json",
+      "producer": "tacitus-workbench",
+      "reader": "Bundled Apache-2.0 core schema. Schema identity only.",
+      "fixture": "vendor/capsule-core/schemas/tacitus/capsule-v2.schema.json",
       "selector": [
         "$id"
       ],
       "marker": "urn:tacitus:capsule:v2",
       "offset": "native source UTF-8 byte spans",
       "status": "schema identity verified separately from ZIP payload",
-      "conversion": "none"
-    },
-    {
-      "id": "dialectica:spec-3.0",
-      "producer": "A3_DIALECTICAbyTACITUS_v3",
-      "reader": "DIALECTICA native CLI and own manifest gates",
-      "fixture": "fixtures/canonical-capsules/conflict-situation-capsule/manifest.json",
-      "selector": [
-        "spec_version"
-      ],
-      "marker": "3.0",
-      "offset": "DIALECTICA-specific evidence and source-span contract",
-      "status": "native fixture, not Workbench import",
-      "conversion": "none"
-    },
-    {
-      "id": "dialectica:legacy-schema-0.1.0",
-      "producer": "A3_DIALECTICAbyTACITUS_v3",
-      "reader": "DIALECTICA golden policy compiler fixture",
-      "fixture": "fixtures/golden-policy-capsule/expected-bundle/manifest.json",
-      "selector": [
-        "schema_version"
-      ],
-      "marker": "0.1.0",
-      "offset": "legacy bundle contract",
-      "status": "separate legacy marker, no equivalence to spec 3.0",
       "conversion": "none"
     },
     {
@@ -119,6 +93,32 @@
       "marker": "doxa-scorecard-1.0",
       "offset": "source-linked scorecard evidence; not native capsule offsets",
       "status": "published wheel verification",
+      "conversion": "none"
+    },
+    {
+      "id": "tacitus-pipeline-import/1",
+      "producer": "TACITUS-Knowledge-Pipeline-open",
+      "reader": "Team handoff import example",
+      "fixture": "reference-pipeline/examples/team-handoff/app-bundle.json",
+      "selector": [
+        "schema"
+      ],
+      "marker": "tacitus-pipeline-import/1",
+      "offset": "Unicode code points",
+      "status": "reference fixture identity",
+      "conversion": "none"
+    },
+    {
+      "id": "tacitus-source-edition-proof/1",
+      "producer": "TACITUS-Knowledge-Pipeline-open",
+      "reader": "Source edition comparison",
+      "fixture": "reference-pipeline/examples/citation-guidance/proof.json",
+      "selector": [
+        "format"
+      ],
+      "marker": "tacitus-source-edition-proof/1",
+      "offset": "Unicode code points",
+      "status": "reference fixture identity",
       "conversion": "none"
     }
   ]

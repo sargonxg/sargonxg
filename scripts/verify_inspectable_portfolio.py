@@ -25,6 +25,8 @@ EXPECTED = {
         "docs/TOUR.md",
     ],
     "tacitus-workbench": [
+        "vendor/capsule-core.json",
+        "scripts/verify-core.py",
         "docs/ADVANTAGE.md",
         "docs/GOLDEN_PATH.md",
         "docs/TOUR.md",
@@ -43,39 +45,10 @@ EXPECTED = {
         "scripts/ensure_policy_case.py",
         "scripts/demo_policy_case.sh",
     ],
-    "AGON": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "scripts/demo_advantage.sh",
-        "scripts/doctor.sh",
-    ],
-    "KAIROS-temporal-vision-TACITUS": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "scripts/demo_mock.sh",
-        "scripts/doctor.sh",
-    ],
-    "A3_DIALECTICAbyTACITUS_v3": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "scripts/demo_welcome.sh",
-        "scripts/doctor.sh",
-    ],
     "TCGC_TACITUS-Conflict-Grammar-Corpus_BENCHMARK": [
         "docs/ADVANTAGE.md",
         "docs/GOLDEN_PATH.md",
         "scripts/demo_validate.sh",
-    ],
-    "A4_PRAXIS_CLOUD_Work": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "docs/TOUR.md",
-    ],
-    "tacitus-political-policy-second-brain": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "docs/TOUR.md",
-        "scripts/demo_capsule.sh",
     ],
     "Baroque-music-room": [
         "docs/ADVANTAGE.md",
@@ -89,12 +62,7 @@ EXPECTED = {
         "scripts/smoke.mjs",
         "scripts/preview.sh",
     ],
-    "cc-graph-TACITUS-upgrade": [
-        "docs/ADVANTAGE.md",
-        "docs/GOLDEN_PATH.md",
-        "scripts/check_docs_links.py",
-    ],
-    "osk": [
+    "Open_Starting_Kpipeline_TACITUS": [
         "docs/ADVANTAGE.md",
         "docs/GOLDEN_PATH.md",
         "docs/TOUR.md",
