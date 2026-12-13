@@ -6,7 +6,7 @@ I’m a former UN Political Affairs Officer on the Syria desk. I prepared politi
 
 I am currently building [TACITUS](https://tacitus.me/), AI infrastructure for policy, diplomacy and evidence-intensive knowledge work. The tools help teams preserve institutional context, compare sources, test assumptions, and trace conclusions back to evidence.
 
-[**TACITUS GitHub organization**](https://github.com/TACITUS-me) · [System architecture](https://github.com/TACITUS-me/.github/blob/main/docs/SYSTEM.md) · [Complete software and Hugging Face research directory](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md)
+[**TACITUS GitHub organization**](https://github.com/TACITUS-me) · [System architecture](https://github.com/TACITUS-me/.github/blob/main/docs/SYSTEM.md) · [Maintained projects and Hugging Face research](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md)
 
 Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/quick-simulation)
 
@@ -30,16 +30,11 @@ As of December 2026, the personal Hugging Face portfolio contains **10 public mo
 
 **Research principle:** Models are instruments for analysis, not arbiters of political truth. We publish [experiment receipts](https://huggingface.co/datasets/Giuliocc/tacitus-experiment-runs), document provenance and evaluation limits, and distinguish provisional or synthetic annotations from human-reviewed evidence. These are research and development artifacts, not independently validated production systems; synthetic polling is not a substitute for representative surveys. Consult each model or dataset card for licensing, intended use and limitations.
 
-## Inspectable advantage (for engineering reviewers)
+## Try a TACITUS example
 
-If you are auditing this profile, start with the capability matrix and golden paths:
+A draft on Syria cites the right paragraph of Security Council resolution 2254 and still drops the timetable for elections. [Read the draft beside the source](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open/blob/main/reference-pipeline/examples/syria-negotiation/agent-step-2/draft.md) or [reproduce it locally](https://github.com/TACITUS-me/Open_Starting_Kpipeline_TACITUS).
 
-- [Inspectable advantage](docs/INSPECTABLE_ADVANTAGE.md) — what each repo proves, in what order, and what it does **not** claim
-- Portfolio hygiene check: `python3 scripts/verify_inspectable_portfolio.py --repos-root <path-to-clones>`
-- [Public project map](docs/PUBLIC_PROJECT_MAP.md) — full catalog
-- [Project status](docs/project-status.md) — runnable vs experimental vs historical
-
-**TACITUS advantage in one line:** keep exact evidence, bound the context a model/person sees, and make review/omission states explicit — across offline compilers, local inspectors, and research engines that feed [tacitus.me](https://tacitus.me/).
+[Maintained projects](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md) · [Two tests for a reviewer](https://github.com/TACITUS-me/.github/blob/main/docs/ADVANTAGE.md) · [How the tools exchange evidence](docs/CROSS_REPO_VERIFICATION.md)
 
 ## What I’m building at TACITUS
 
@@ -137,7 +132,3 @@ This repository checks itself: [CI](.github/workflows/ci.yml) runs the catalog t
 ## License
 
 This profile repository does **not** include a LICENSE file and grants **no** reuse rights beyond GitHub’s terms of service viewing. Individual project repositories declare their own licenses or reserved rights.
-
-## Owner follow-ups
-
-After the portfolio finalize pass: [docs/OWNER_REMINDER_FINALIZE.md](docs/OWNER_REMINDER_FINALIZE.md).

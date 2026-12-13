@@ -30,6 +30,8 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             reference-pipeline/examples/syria-negotiation/agent-step-2/workflow-result.json
+            reference-pipeline/examples/citation-guidance/proof.json
+            reference-pipeline/examples/team-handoff/app-bundle.json
       - uses: actions/checkout@v4
         with:
           repository: sargonxg/Syria-political-analysis
@@ -48,25 +50,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             apps/workbench/public/examples/peace.context.json
-      - uses: actions/checkout@v4
-        with:
-          repository: sargonxg/tacitus-political-policy-second-brain
-          ref: main
-          path: checkouts/tacitus-political-policy-second-brain
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            schemas/tacitus/capsule-v2.schema.json
-      - uses: actions/checkout@v4
-        with:
-          repository: sargonxg/A3_DIALECTICAbyTACITUS_v3
-          ref: main
-          path: checkouts/A3_DIALECTICAbyTACITUS_v3
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            fixtures/canonical-capsules/conflict-situation-capsule/manifest.json
-            fixtures/golden-policy-capsule/expected-bundle/manifest.json
+            vendor/capsule-core/schemas/tacitus/capsule-v2.schema.json
       - uses: actions/checkout@v4
         with:
           repository: sargonxg/DOXA-by-TACITUS
