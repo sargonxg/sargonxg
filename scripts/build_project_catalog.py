@@ -9,10 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OWNERS = {'sargonxg', 'TACITUS-me'}
 GROUPS = [
-    ('reference', 'Start here: runnable tools and reference implementations'),
-    ('research', 'Research engines and benchmarks (in development)'),
-    ('history', 'Earlier work and completed prototypes'),
-    ('profile', 'Profiles'),
+    ('maintained', 'Maintained TACITUS projects'),
+    ('other', 'Other publicly visible experiments and historical projects'),
+    ('profile', 'Founder profile'),
     ('personal', 'Independent personal projects'),
 ]
 
@@ -20,7 +19,10 @@ GROUPS = [
 def render(data):
     projects = data['projects']
     names = [row['repository'] for row in projects]
-    if len(names) != len(set(names)):
+    selection = [p for p in projects if p.get('group') == 'maintained']
+    if len(selection) > 7 or 'TACITUS-me/.github' not in {p['repository'] for p in selection}:
+        raise ValueError('The seven-project limit includes the organization profile')
+    if len(names) != len({name.casefold() for name in names}):
         raise ValueError('Duplicate public project')
     known_groups = {key for key, _ in GROUPS}
     for row in projects:
@@ -38,13 +40,12 @@ def render(data):
         f"Reviewed {data['reviewed_on']}. {len(projects)} public repositories across "
         '[sargonxg](https://github.com/sargonxg) and [TACITUS-me](https://github.com/TACITUS-me). '
         'Private repositories are excluded.', '',
-        'New here? Start with the [Knowledge Pipeline](https://github.com/sargonxg/TACITUS-Knowledge-Pipeline-open), '
-        '[DOXA](https://github.com/sargonxg/DOXA-by-TACITUS), '
-        '[Workbench](https://github.com/sargonxg/tacitus-workbench) or the '
-        '[Middle East research toolkit](https://github.com/sargonxg/Syria-political-analysis). '
-        'Hosted products such as the [TACITUS App](https://app.tacitus.me/) are separate from these repositories.', '',
-        'Current source, research prototypes and hosted acceptance are separate claims. '
-        'Original upstream licenses and source rights apply where a repository says so.', '',
+        f"The [organization directory](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md) "
+        f"features {len(selection)} maintained TACITUS repositories. "
+        "The inventory here also includes independent projects and other repositories that remain visible on GitHub.", '',
+        "Start with the [briefing replay](https://github.com/TACITUS-me/Open_Starting_Kpipeline_TACITUS) "
+        "or the [reviewer's guide](https://github.com/TACITUS-me/.github/blob/main/docs/ADVANTAGE.md). "
+        "Each project retains its own code and source terms.", '',
     ]
 
     def safe(value):
@@ -53,6 +54,13 @@ def render(data):
     for key, title in GROUPS:
         rows = [row for row in projects if row['group'] == key]
         if not rows:
+            continue
+        if key == 'other':
+            lines += ['<details>', '<summary>' + title + f' ({len(rows)})</summary>', '',
+                      '| Repository | Role | License |', '| --- | --- | --- |']
+            for row in rows:
+                lines.append(f"| [{row['repository']}]({row['source_url']}) | {safe(row['role'])} | {safe(row['license'])} |")
+            lines += ['', '</details>', '']
             continue
         lines += ['## ' + title, '', '| Repository | What it is | Kind | License | Next useful step |', '| --- | --- | --- | --- | --- |']
         for row in rows:

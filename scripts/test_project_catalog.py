@@ -44,6 +44,22 @@ class PublicCatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 render(data)
 
+    def test_selection_cap_and_profile(self):
+        for mutation in ('extra', 'profile', 'case'):
+            data = copy.deepcopy(self.data)
+            rows = data['projects']
+            if mutation == 'extra':
+                extra = dict(rows[0], repository='sargonxg/extra', source_url='https://github.com/sargonxg/extra')
+                extra['group'] = 'maintained'
+                rows.append(extra)
+            elif mutation == 'profile':
+                next(r for r in rows if r['repository'] == 'TACITUS-me/.github')['group'] = 'other'
+            else:
+                name = 'sargonxg/' + rows[0]['repository'].split('/')[1].swapcase()
+                rows.append(dict(rows[0], repository=name, source_url='https://github.com/'+name, group='other'))
+            with self.subTest(change=mutation), self.assertRaises(ValueError):
+                render(data)
+
     def test_unknown_group_is_rejected(self):
         data = copy.deepcopy(self.data)
         data['projects'][0]['group'] = 'unclassified'
