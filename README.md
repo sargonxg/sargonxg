@@ -8,11 +8,13 @@ I am currently building [TACITUS](https://tacitus.me/), AI infrastructure for po
 
 [**TACITUS GitHub organization**](https://github.com/TACITUS-me) · [System architecture](https://github.com/TACITUS-me/.github/blob/main/docs/SYSTEM.md) · [Maintained projects and Hugging Face research](https://github.com/TACITUS-me/.github/blob/main/docs/ECOSYSTEM.md)
 
-Try a live demo: [Wind Tunnel quick simulation](https://windtunnel.tacitus.me/quick-simulation)
+[Review a Syria policy briefing](https://github.com/TACITUS-me/Open_Starting_Kpipeline_TACITUS#check-a-briefing-against-the-evidence) · [Try DOXA Lab](https://giuliocc-doxa-lab.static.hf.space/) · [Explore Wind Tunnel polling research](https://giuliocc-windtunnel-lab.static.hf.space/)
 
 [LinkedIn](https://www.linkedin.com/in/giuliocatanzariti/) · [Published writing](https://concordiadiscors.org/author/giulio/) · [TACITUS](https://tacitus.me/) · [🤗 Hugging Face — personal](https://huggingface.co/Giuliocc) · [🤗 Hugging Face — TACITUS](https://huggingface.co/tacitusme)
 
 ![Four diplomats discuss a map around a lamp-lit table overlooking the New York waterfront](assets/multilateral-diplomacy-scene.webp)
+
+[Browse the Baroque listening atlas](https://sargonxg.github.io/Baroque-music-room/) · [Open the poetry reader](https://sargonxg.github.io/Poetry-I-Like/)
 
 ## AI research on Hugging Face
 
@@ -72,7 +74,7 @@ A draft on Syria cites the right paragraph of Security Council resolution 2254 a
 
 **Rehearse a policy or message before fieldwork.** Wind Tunnel lets you compare alternative proposals or wording with the same modeled audience. Use the simulated responses to spot questions worth taking into interviews or surveys, then compare them with the responses you collect.
 
-[Try a quick simulation](https://windtunnel.tacitus.me/quick-simulation) · [Explore worked studies](https://windtunnel.tacitus.me/examples)
+[Explore historical survey estimates](https://giuliocc-windtunnel-lab.static.hf.space/) · [Sign in to run a quick simulation](https://windtunnel.tacitus.me/quick-simulation)
 
 ### TACITUS App
 
