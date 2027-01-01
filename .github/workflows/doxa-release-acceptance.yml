@@ -56,7 +56,7 @@ jobs:
           set -euo pipefail
           "$RUNNER_TEMP/doxa-venv/bin/python" release-check/scripts/check_wheel.py "$RUNNER_TEMP/doxa-release/"*.whl
           printf 'version=%s\nwheel_sha256=%s\nrelease_source=%s\n' "$DOXA_VERSION" "$WHEEL_SHA256" "$(git -C release-check rev-parse HEAD)" > verification/release-receipt.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: published-doxa-release-receipt

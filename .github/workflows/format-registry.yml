@@ -62,7 +62,7 @@ jobs:
             frontend/public/studies/scorecard/scorecard.json
       - run: python scripts/test-format-registry.py
       - run: python scripts/verify-format-registry.py --checkouts checkouts --receipt verification/format-registry.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: format-registry-receipt
           path: verification/format-registry.json
